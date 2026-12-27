@@ -9,7 +9,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://developers.kakao.com/docs/latest/ko/local/dev-guide
-    healthcheck_url: null
+    healthcheck_url: https://developers.kakao.com/docs/ko/local/dev-guide
     recommended_vest_policy: vest-web-research-sandbox
     notes: Best accuracy for Korean addresses, coordinates, and store search. REST key (KakaoAK) header, per-app daily quota. Server-side calls only, browser fetch is blocked by CORS.
   - id: naver-openapi-search
@@ -21,7 +21,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://developers.naver.com/docs/serviceapi/search/blog/blog.md
-    healthcheck_url: null
+    healthcheck_url: https://developers.naver.com/docs/serviceapi/search/blog/blog.md
     recommended_vest_policy: vest-web-research-sandbox
     notes: Korean blog, news, shopping, local, and DataLab endpoints under openapi.naver.com/v1. Client-ID and Client-Secret headers, daily quota (about 25,000 calls on the personal tier). Prices are search snapshots, not live checkout amounts.
   - id: naver-blog-rss
@@ -45,7 +45,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://tracking.sweettracker.co.kr/
-    healthcheck_url: null
+    healthcheck_url: https://tracking.sweettracker.co.kr/
     recommended_vest_policy: vest-support-ticket-ops
     notes: Real-time tracking for major Korean carriers (CJ, Hanjin, Lotte, Korea Post) by invoice number. Free tier has a call limit and silently moves to paid tier when exceeded.
   - id: aladin-openapi
@@ -68,8 +68,8 @@ entries:
     pricing: freemium
     supports_mcp: false
     supports_x402: false
-    docs_url: https://api.ncloud-docs.com/docs/ai-naver-mapsgeocoding
-    healthcheck_url: null
+    docs_url: https://api.ncloud-docs.com/docs/en/ai-naver-mapsgeocoding-geocode
+    healthcheck_url: https://api.ncloud-docs.com/docs/en/ai-naver-mapsgeocoding-geocode
     recommended_vest_policy: vest-web-research-sandbox
     alternatives:
       - kakao-local-api
@@ -82,8 +82,8 @@ entries:
     pricing: freemium
     supports_mcp: false
     supports_x402: false
-    docs_url: https://developers.kakaomobility.com/docs/navi-api/directions/
-    healthcheck_url: null
+    docs_url: https://developers.kakaomobility.com/
+    healthcheck_url: https://developers.kakaomobility.com/
     recommended_vest_policy: vest-web-research-sandbox
     notes: Car routing with duration, tolls, and taxi fare estimate. A separate product from Kakao Local with its own quota. Unauthenticated calls return 401, so a REST key is mandatory.
   - id: tistory-blog-rss

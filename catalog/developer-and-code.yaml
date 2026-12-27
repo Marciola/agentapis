@@ -83,7 +83,7 @@ entries:
     supports_mcp: true
     supports_x402: false
     docs_url: https://supabase.com/docs/guides/getting-started/mcp
-    healthcheck_url: null
+    healthcheck_url: https://supabase.com/docs/guides/ai-tools/mcp
     recommended_vest_policy: vest-data-sql-readonly
     notes: PostgREST plus an official MCP server. Free plan allows two projects, and row level security policies must be separated per agent.
   - id: cloudflare-bindings-mcp
@@ -95,7 +95,7 @@ entries:
     supports_mcp: true
     supports_x402: false
     docs_url: https://developers.cloudflare.com/agents/model-context-protocol/
-    healthcheck_url: null
+    healthcheck_url: https://developers.cloudflare.com/agents/model-context-protocol/
     recommended_vest_policy: vest-infra-k8s-readonly-triage
     notes: Several official MCP servers. For deployments, issue a short-lived least-privilege token and discard it immediately after use.
   - id: digitalocean-api-mcp
@@ -107,7 +107,7 @@ entries:
     supports_mcp: true
     supports_x402: false
     docs_url: https://docs.digitalocean.com/reference/mcp/
-    healthcheck_url: null
+    healthcheck_url: https://docs.digitalocean.com/reference/mcp/
     recommended_vest_policy: vest-infra-k8s-readonly-triage
     notes: Droplets, App Platform, Kubernetes, and Spaces REST API plus a hosted remote MCP endpoint that requires authentication, so start from a read-only token.
   - id: hetzner-cloud-api
@@ -119,7 +119,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://docs.hetzner.cloud/
-    healthcheck_url: null
+    healthcheck_url: https://docs.hetzner.cloud/
     recommended_vest_policy: vest-infra-k8s-readonly-triage
     notes: Servers, volumes, firewalls, load balancers, and networks. Give the project token read permission only and grant write after approval.
   - id: tailscale-api
@@ -143,7 +143,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://fly.io/docs/machines/api/
-    healthcheck_url: null
+    healthcheck_url: https://docs.fly.io/machines/api
     recommended_vest_policy: vest-infra-k8s-readonly-triage
     notes: Create, start, stop, and read logs for microVMs. App-scoped deploy tokens limit the blast radius for always-on service automation.
   - id: npm-registry-api
@@ -239,7 +239,7 @@ entries:
     supports_mcp: true
     supports_x402: false
     docs_url: https://docs.devin.ai/work-with-devin/deepwiki-mcp
-    healthcheck_url: null
+    healthcheck_url: https://docs.devin.ai/work-with-devin/deepwiki-mcp
     recommended_vest_policy: vest-github-code-pr
     notes: Queries public GitHub repository structure and docs through an unauthenticated MCP endpoint that answers POST only. Private repositories are not supported.
   - id: apache-guacamole-api

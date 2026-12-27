@@ -55,7 +55,7 @@ The DCO workflow ([`.github/workflows/dco.yml`](.github/workflows/dco.yml)) fail
    - `alternatives` on a blocked entry point at ids that exist;
    - ids are unique across all category files;
    - category and enum values come from the list above.
-5. `healthcheck_url` is optional and deliberate. Add it only for an endpoint that answers an **unauthenticated GET** with 2xx/3xx. An API that answers 401/403 without a key will be reported as blocked every day, so leave it `null` and describe the authentication in `notes`.
+5. `healthcheck_url` is optional and deliberate. Add it only for an endpoint (or canonical docs page) that answers an **unauthenticated GET** with 2xx/3xx, or 401 (`auth_required`, not treated as a failure by `healthreport.py`). Endpoints that answer 403/400/429 without credentials should point at a 200 docs page or stay `null` with auth details in `notes`.
 6. Rebuild the machine-readable index — `dist/catalog.json` is generated, never hand-edited:
 
 ```bash

@@ -490,7 +490,7 @@
       "supports_mcp": true,
       "supports_x402": false,
       "docs_url": "https://supabase.com/docs/guides/getting-started/mcp",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://supabase.com/docs/guides/ai-tools/mcp",
       "recommended_vest_policy": "vest-data-sql-readonly",
       "notes": "PostgREST plus an official MCP server. Free plan allows two projects, and row level security policies must be separated per agent."
     },
@@ -504,7 +504,7 @@
       "supports_mcp": true,
       "supports_x402": false,
       "docs_url": "https://developers.cloudflare.com/agents/model-context-protocol/",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://developers.cloudflare.com/agents/model-context-protocol/",
       "recommended_vest_policy": "vest-infra-k8s-readonly-triage",
       "notes": "Several official MCP servers. For deployments, issue a short-lived least-privilege token and discard it immediately after use."
     },
@@ -518,7 +518,7 @@
       "supports_mcp": true,
       "supports_x402": false,
       "docs_url": "https://docs.digitalocean.com/reference/mcp/",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://docs.digitalocean.com/reference/mcp/",
       "recommended_vest_policy": "vest-infra-k8s-readonly-triage",
       "notes": "Droplets, App Platform, Kubernetes, and Spaces REST API plus a hosted remote MCP endpoint that requires authentication, so start from a read-only token."
     },
@@ -532,7 +532,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://docs.hetzner.cloud/",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://docs.hetzner.cloud/",
       "recommended_vest_policy": "vest-infra-k8s-readonly-triage",
       "notes": "Servers, volumes, firewalls, load balancers, and networks. Give the project token read permission only and grant write after approval."
     },
@@ -560,7 +560,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://fly.io/docs/machines/api/",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://docs.fly.io/machines/api",
       "recommended_vest_policy": "vest-infra-k8s-readonly-triage",
       "notes": "Create, start, stop, and read logs for microVMs. App-scoped deploy tokens limit the blast radius for always-on service automation."
     },
@@ -672,7 +672,7 @@
       "supports_mcp": true,
       "supports_x402": false,
       "docs_url": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
       "recommended_vest_policy": "vest-github-code-pr",
       "notes": "Queries public GitHub repository structure and docs through an unauthenticated MCP endpoint that answers POST only. Private repositories are not supported."
     },
@@ -874,7 +874,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://www.data.go.kr/data/15101578/openapi.do",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://www.data.go.kr/data/15101578/openapi.do",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "National tourism data (attractions, stays, festivals, food, courses) via areaBasedList2, searchKeyword2, and locationBasedList2. KorService2 replaces KorService1, needs a serviceKey after approval, and returns JSON with _type=json."
     },
@@ -941,7 +941,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://www.data.go.kr/data/15000563/openapi.do",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://www.data.go.kr/data/15000563/openapi.do",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Weekend and holiday opening hours for hospitals, paediatric clinics, and pharmacies. Portal map data can disagree, so cross-check before sending someone."
     },
@@ -973,7 +973,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://www.data.go.kr/data/15081808/openapi.do",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://www.data.go.kr/data/15081808/openapi.do",
       "recommended_vest_policy": "vest-data-sql-readonly",
       "alternatives": [
         "hometax-gov24-blocked"
@@ -1056,7 +1056,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://www.data.go.kr/data/15126469/openapi.do",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://www.data.go.kr/data/15126469/openapi.do",
       "recommended_vest_policy": "vest-data-sql-readonly",
       "notes": "Actual apartment sale prices by 5-digit legal district code and contract month. XML responses in ten-thousand KRW strings, cancelled trades are mixed in so check cdealType. Rent and officetel are separate operations."
     },
@@ -1122,7 +1122,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://www.data.go.kr/data/15084084/openapi.do",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://www.data.go.kr/data/15084084/openapi.do",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "getVilageFcst and getUltraSrtNcst for Korean forecasts on a 5 km grid (nx, ny with base_date and base_time), not latitude and longitude. Auto-approved. Prefer Open-Meteo outside Korea."
     },
@@ -1138,7 +1138,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://www.data.go.kr/data/15073861/openapi.do",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://www.data.go.kr/data/15073861/openapi.do",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "alternatives": [
         "open-meteo"
@@ -1195,7 +1195,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://developers.kakao.com/docs/latest/ko/local/dev-guide",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://developers.kakao.com/docs/ko/local/dev-guide",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Best accuracy for Korean addresses, coordinates, and store search. REST key (KakaoAK) header, per-app daily quota. Server-side calls only, browser fetch is blocked by CORS."
     },
@@ -1209,7 +1209,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://developers.naver.com/docs/serviceapi/search/blog/blog.md",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://developers.naver.com/docs/serviceapi/search/blog/blog.md",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Korean blog, news, shopping, local, and DataLab endpoints under openapi.naver.com/v1. Client-ID and Client-Secret headers, daily quota (about 25,000 calls on the personal tier). Prices are search snapshots, not live checkout amounts."
     },
@@ -1237,7 +1237,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://tracking.sweettracker.co.kr/",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://tracking.sweettracker.co.kr/",
       "recommended_vest_policy": "vest-support-ticket-ops",
       "notes": "Real-time tracking for major Korean carriers (CJ, Hanjin, Lotte, Korea Post) by invoice number. Free tier has a call limit and silently moves to paid tier when exceeded."
     },
@@ -1264,8 +1264,8 @@
       "pricing": "freemium",
       "supports_mcp": false,
       "supports_x402": false,
-      "docs_url": "https://api.ncloud-docs.com/docs/ai-naver-mapsgeocoding",
-      "healthcheck_url": null,
+      "docs_url": "https://api.ncloud-docs.com/docs/en/ai-naver-mapsgeocoding-geocode",
+      "healthcheck_url": "https://api.ncloud-docs.com/docs/en/ai-naver-mapsgeocoding-geocode",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "alternatives": [
         "kakao-local-api"
@@ -1281,8 +1281,8 @@
       "pricing": "freemium",
       "supports_mcp": false,
       "supports_x402": false,
-      "docs_url": "https://developers.kakaomobility.com/docs/navi-api/directions/",
-      "healthcheck_url": null,
+      "docs_url": "https://developers.kakaomobility.com/",
+      "healthcheck_url": "https://developers.kakaomobility.com/",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Car routing with duration, tolls, and taxi fare estimate. A separate product from Kakao Local with its own quota. Unauthenticated calls return 401, so a REST key is mandatory."
     },
@@ -1386,7 +1386,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://docs.tosspayments.com/reference",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://docs.tosspayments.com/reference",
       "recommended_vest_policy": "vest-finance-billing-readonly",
       "notes": "Korean payment approval, cancellation, and settlement. Confirming a payment or issuing a refund is a human-approved action, never automated unattended."
     },
@@ -1399,8 +1399,8 @@
       "pricing": "freemium",
       "supports_mcp": false,
       "supports_x402": false,
-      "docs_url": "https://developers.portone.io/docs/ko/api",
-      "healthcheck_url": null,
+      "docs_url": "https://developers.portone.io/opi/ko/integration/start/v2/readme",
+      "healthcheck_url": "https://developers.portone.io/opi/ko/integration/start/v2/readme",
       "recommended_vest_policy": "vest-finance-billing-readonly",
       "alternatives": [
         "stripe-agent-api",
@@ -1447,7 +1447,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://developers.coupangcorp.com/",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://developers.coupang.com/ko",
       "recommended_vest_policy": "vest-support-ticket-ops",
       "alternatives": [
         "naver-openapi-search",
@@ -1508,7 +1508,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://partners.coupang.com/",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://partners.coupang.com/",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Official HMAC-signed affiliate product search and deep-link generation API for approved Coupang Partners accounts. Respect strict per-minute call quotas and disclosure rules.",
       "verification": {
@@ -1627,7 +1627,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://developers.kakao.com/docs/latest/ko/kakaotalk-message/rest-api",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://developers.kakao.com/docs/ko/kakaotalk-message/rest-api",
       "recommended_vest_policy": "vest-support-ticket-ops",
       "notes": "Sends an alert to the user's own chat with a Kakao login token, a practical personal notification channel. Sending to friends needs a business account, review, and approved templates, so personal apps effectively cannot."
     },
@@ -1641,7 +1641,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://developers.facebook.com/documentation/instagram-platform",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://developers.facebook.com/documentation/instagram-platform",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Other accounts' public posts (800+ observed) but rate limits are strict, so stop immediately on 429. Stories and highlights often have no caption. Personal accounts need a business or creator conversion plus app review."
     },
@@ -1655,7 +1655,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://developers.facebook.com/documentation/threads",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://developers.facebook.com/documentation/threads",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "Reads and publishes the account's own posts, replies, and media. The profile post_count differs from API-visible posts (reposts and quotes excluded), so deduplicate and state the limit. Frequent polling risks a block."
     },
@@ -1669,7 +1669,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://developers.deepl.com/docs",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://developers.deepl.com/docs/getting-started/quickstart",
       "recommended_vest_policy": "vest-web-research-sandbox",
       "notes": "DeepL-Auth-Key header, 500,000 characters per month on the free tier. Strong Korean to European language quality for document pipelines."
     },
@@ -1683,7 +1683,7 @@
       "supports_mcp": false,
       "supports_x402": false,
       "docs_url": "https://help.naver.com/service/5640/contents/8238",
-      "healthcheck_url": null,
+      "healthcheck_url": "https://help.naver.com/service/5640/category/bookmark",
       "recommended_vest_policy": "vest-support-ticket-ops",
       "notes": "Requires enabling IMAP and an app password, the account password is rejected. Read and organise is possible, sending stays behind user approval."
     },

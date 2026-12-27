@@ -59,7 +59,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://docs.tosspayments.com/reference
-    healthcheck_url: null
+    healthcheck_url: https://docs.tosspayments.com/reference
     recommended_vest_policy: vest-finance-billing-readonly
     notes: Korean payment approval, cancellation, and settlement. Confirming a payment or issuing a refund is a human-approved action, never automated unattended.
   - id: portone-v2-api
@@ -70,8 +70,8 @@ entries:
     pricing: freemium
     supports_mcp: false
     supports_x402: false
-    docs_url: https://developers.portone.io/docs/ko/api
-    healthcheck_url: null
+    docs_url: https://developers.portone.io/opi/ko/integration/start/v2/readme
+    healthcheck_url: https://developers.portone.io/opi/ko/integration/start/v2/readme
     recommended_vest_policy: vest-finance-billing-readonly
     alternatives:
       - stripe-agent-api
@@ -111,7 +111,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://developers.coupangcorp.com/
-    healthcheck_url: null
+    healthcheck_url: https://developers.coupang.com/ko
     recommended_vest_policy: vest-support-ticket-ops
     alternatives:
       - naver-openapi-search
@@ -162,7 +162,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://partners.coupang.com/
-    healthcheck_url: null
+    healthcheck_url: https://partners.coupang.com/
     recommended_vest_policy: vest-web-research-sandbox
     notes: Official HMAC-signed affiliate product search and deep-link generation API for approved Coupang Partners accounts. Respect strict per-minute call quotas and disclosure rules.
     verification:

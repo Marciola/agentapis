@@ -25,7 +25,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://www.data.go.kr/data/15101578/openapi.do
-    healthcheck_url: null
+    healthcheck_url: https://www.data.go.kr/data/15101578/openapi.do
     recommended_vest_policy: vest-web-research-sandbox
     notes: National tourism data (attractions, stays, festivals, food, courses) via areaBasedList2, searchKeyword2, and locationBasedList2. KorService2 replaces KorService1, needs a serviceKey after approval, and returns JSON with _type=json.
   - id: korea-law-openapi
@@ -83,7 +83,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://www.data.go.kr/data/15000563/openapi.do
-    healthcheck_url: null
+    healthcheck_url: https://www.data.go.kr/data/15000563/openapi.do
     recommended_vest_policy: vest-web-research-sandbox
     notes: Weekend and holiday opening hours for hospitals, paediatric clinics, and pharmacies. Portal map data can disagree, so cross-check before sending someone.
   - id: seoul-open-data-api
@@ -111,7 +111,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://www.data.go.kr/data/15081808/openapi.do
-    healthcheck_url: null
+    healthcheck_url: https://www.data.go.kr/data/15081808/openapi.do
     recommended_vest_policy: vest-data-sql-readonly
     alternatives:
       - hometax-gov24-blocked
@@ -183,7 +183,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://www.data.go.kr/data/15126469/openapi.do
-    healthcheck_url: null
+    healthcheck_url: https://www.data.go.kr/data/15126469/openapi.do
     recommended_vest_policy: vest-data-sql-readonly
     notes: Actual apartment sale prices by 5-digit legal district code and contract month. XML responses in ten-thousand KRW strings, cancelled trades are mixed in so check cdealType. Rent and officetel are separate operations.
   - id: info-childcare-go-kr
@@ -241,7 +241,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://www.data.go.kr/data/15084084/openapi.do
-    healthcheck_url: null
+    healthcheck_url: https://www.data.go.kr/data/15084084/openapi.do
     recommended_vest_policy: vest-web-research-sandbox
     notes: getVilageFcst and getUltraSrtNcst for Korean forecasts on a 5 km grid (nx, ny with base_date and base_time), not latitude and longitude. Auto-approved. Prefer Open-Meteo outside Korea.
   - id: airkorea-air-quality
@@ -255,7 +255,7 @@ entries:
     supports_mcp: false
     supports_x402: false
     docs_url: https://www.data.go.kr/data/15073861/openapi.do
-    healthcheck_url: null
+    healthcheck_url: https://www.data.go.kr/data/15073861/openapi.do
     recommended_vest_policy: vest-web-research-sandbox
     alternatives:
       - open-meteo

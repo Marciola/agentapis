@@ -10,7 +10,7 @@
 - [ ] `python3 -m unittest discover -s tests -v` passes
 - [ ] Every `docs_url` is `https://` and no private host, internal address, key, or personal data is included
 - [ ] Every `blocked` entry has at least one `alternatives` id that exists in the catalog
-- [ ] `healthcheck_url` is set only where an unauthenticated GET answers 2xx/3xx, otherwise `null`
+- [ ] `healthcheck_url` is set only where an unauthenticated GET answers 2xx/3xx (or 401 `auth_required`), otherwise `null`
 
 ## AI Disclosure & Human Verification Attestation
 
