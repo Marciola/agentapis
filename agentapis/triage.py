@@ -39,11 +39,12 @@ def analyze_catalog(catalog: dict[str, Any], *, thin_threshold: int = 8) -> dict
         if eid:
             ids[eid] += 1
         by_cat[str(e.get("category") or "uncategorized")] += 1
-        by_access[str(e.get("access") or e.get("access_policy") or "unknown")] += 1
-        if e.get("mcp") or any("mcp" in str(k).lower() for k in (e.get("interfaces") or [])):
+        acc = e.get("agent_access") or (e.get("access") if isinstance(e.get("access"), str) else None) or "unknown"
+        by_access[str(acc)] += 1
+        if e.get("supports_mcp") is True or e.get("mcp") or any("mcp" in str(k).lower() for k in (e.get("interfaces") or [])):
             mcp_explicit += 1
         x402_meta = e.get("x402")
-        if isinstance(x402_meta, dict) and (x402_meta.get("supported") or x402_meta.get("enabled")):
+        if e.get("supports_x402") is True or (isinstance(x402_meta, dict) and (x402_meta.get("supported") or x402_meta.get("enabled"))):
             x402_enabled += 1
         hc = e.get("healthcheck_url")
         if not hc:
