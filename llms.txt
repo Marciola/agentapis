@@ -2,14 +2,14 @@
 
 > Machine-readable open registry of APIs, MCP servers, and x402 payment services allowed — or blocked — for autonomous AI agents, paired with daily health checks and compliant alternatives.
 
-`agentapis` (PyPI: `sysruna-agentapis`) publishes a CC0-1.0 JSON index (`dist/catalog.json`, 100 entries) classifying endpoints across 8 categories (`developer-and-code`, `government`, `korea-local`, `blocked-with-alternatives`, `productivity-and-docs`, `payments-and-commerce`, `search-and-web`, `data-and-weather`) and 4 access tiers (`official_allowed`, `api_only`, `conditional`, `blocked`). `government` holds public-sector APIs of every country with a `jurisdiction` code (ISO 3166-1 alpha-2, `EU`, `INTL`) and an advisory `healthcheck_profile: gov-public`.
+`agentapis` (PyPI: `sysruna-agentapis`) publishes a CC0-1.0 JSON index (`dist/catalog.json`, 108 entries) classifying endpoints across 8 categories (`developer-and-code`, `government`, `korea-local`, `blocked-with-alternatives`, `productivity-and-docs`, `payments-and-commerce`, `search-and-web`, `data-and-weather`) and 4 access tiers (`official_allowed`, `api_only`, `conditional`, `blocked`). `government` holds public-sector APIs of every country with a `jurisdiction` code (ISO 3166-1 alpha-2, `EU`, `INTL`) and an advisory `healthcheck_profile: gov-public`.
 
 ## Key Capabilities & Governance
 
-- 47 `official_allowed`, 25 `api_only`, 9 `conditional`, 12 `blocked` entries (each blocked surface points to verified alternatives)
+- 56 `official_allowed`, 28 `api_only`, 11 `conditional`, 12 `blocked` (each blocked surface points to verified alternatives), 1 `unofficial_html` — 30 explicit MCP, 9 active x402, zero thin categories (< 8)
 - Supports `x402 v2` (`CAIP-2` network, atomic integer `amount`, `PAYMENT-SIGNATURE`), official `MCP` metadata (`server.json`, RFC 9728 PRM), and `VEST.md` policy profile pointers
 - Every verdict cites a first-party `evidence_url`, decays after 90 days, and honors a 72-hour provider dispute SLA (`DISPUTES.md`)
-- Private IP/host leak guard (`agentapis.leakcheck`) and daily CI probe (`healthcheck.yml`)
+- Private IP/host leak guard (`agentapis.leakcheck`), daily CI probe (`healthcheck.yml`), and weekly classification report (`weekly-triage.yml`)
 
 ## Quickstart Commands
 
@@ -21,6 +21,6 @@
 
 ## Canonical Files
 
-- [dist/catalog.json](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/dist/catalog.json): Full machine-readable catalog index
+- [dist/catalog.json](https://raw.githubusercontent.com/Sysruna/agentapis/main/dist/catalog.json): Full machine-readable catalog index
 - [schemas/entry.schema.json](https://raw.githubusercontent.com/Sysruna/agentapis/v0.2.2/schemas/entry.schema.json): Entry JSON Schema v0.2
 - [docs/SCHEMA_v0.2.md](https://github.com/Sysruna/agentapis/blob/v0.2.2/docs/SCHEMA_v0.2.md): Field reference

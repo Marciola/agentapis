@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+### Fixed & Improved
+- Backfilled 26 live-verified HTTP `200` `healthcheck_url` entries (leaving `info-childcare-go-kr` `unofficial_html` intentionally `null`; actionable missing count `27 -> 1`, `blocked` 12 skipped).
+- Fixed 3 `404` `docs_url` entries (`naver-cloud-maps-geocode`, `kakao-mobility-directions`, `portone-v2-api`).
+- Aligned `CONTRIBUTING.md` §2.5 and `.github/PULL_REQUEST_TEMPLATE.md` with `healthcheck.py` (`401` is `auth_required`, not a failure).
+
+## [0.4.0] - 2026-12-28
+
+### Added
+- Expanded catalog to **108 entries** across 8 categories (zero thin categories `< 8`):
+  - `data-and-weather` (`6 -> 10`): `usgs-earthquake-api`, `worldbank-open-data`, `open-meteo-air-quality`, `met-no-locationforecast`.
+  - `korea-local` (`7 -> 9`): `tistory-blog-rss`, `kakao-playmcp` (`supports_mcp: true`, `oauth2`, `conditional`).
+- Added live x402 challenge header verification (`x402_header_verified`) and weekly deterministic triage workflow (`weekly-triage.yml`).
+
+### Fixed
+- Backfilled `context7-mcp` `healthcheck_url` (`https://context7.com/`) and updated 2 redirected Facebook `docs_url`s.
+- Excluded `blocked` entries from actionable `missingHealthcheckCount`, removed `eids[:6]` truncation (`data.go.kr (7)`), renamed `Shared Hosts (Portal/Docs Grouping)`, and added `--allow-duplicates` + `if: always()` in `weekly-triage.yml`.
+
 ### Added
 
 - `catalog/government.yaml` (`category: government`) — 19 government/public-sector APIs from every country (18 `KR`, 1 `US`), each with `jurisdiction` and `healthcheck_profile: gov-public`. The new `jurisdiction` filter is available on `agentapis query --jurisdiction`.
