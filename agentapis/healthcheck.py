@@ -23,6 +23,7 @@ PROFILES: dict[str, dict[str, Any]] = {
     "gov-public": {"timeout": 20, "attempts": 3, "backoff": 2.0},
 }
 DEFAULT_PROFILE = "standard"
+X402_CHALLENGE_HEADERS = ("payment-required", "x-payment", "x-402-version", "x-payment-required")
 TRANSIENT_HTTP_CODES = {429, 500, 502, 503, 504}
 
 
@@ -36,6 +37,7 @@ class ProbeResult:
     profile: str = DEFAULT_PROFILE
     attempts: int = 1
     duration_ms: int | None = None
+    x402_header_verified: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -44,6 +46,7 @@ class _ProbeOutcome:
     detail: str
     attempts: int
     duration_ms: int
+    x402_header_verified: bool | None = None
 
 
 class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -119,7 +122,11 @@ def _probe(
                 )
         except urllib.error.HTTPError as e:
             code = int(e.code)
-            last = _ProbeOutcome(code, str(e.reason), attempt, int((time.monotonic() - started) * 1000))
+            hdr_ok = _has_x402_header(getattr(e, "headers", None)) if code == 402 else None
+            detail = str(e.reason)
+            if code == 402:
+                detail = f"{detail} (x402 challenge header verified)" if hdr_ok else f"{detail} (no x402 challenge header)"
+            last = _ProbeOutcome(code, detail, attempt, int((time.monotonic() - started) * 1000), hdr_ok)
             if code not in TRANSIENT_HTTP_CODES:
                 return last
         except Exception as exc:  # network error, timeout, TLS failure
@@ -141,6 +148,16 @@ def probe_url(
     out = _probe(url, timeout, opener, headers, attempts, backoff, sleep)
     return out.code, out.detail
 
+
+
+def _has_x402_header(headers: Mapping[str, str] | None) -> bool:
+    if not headers:
+        return False
+    low = {str(k).lower(): str(v) for k, v in headers.items()}
+    if any(low.get(h) for h in X402_CHALLENGE_HEADERS):
+        return True
+    auth = low.get("www-authenticate", "").lower()
+    return "x402" in auth or "l402" in auth
 
 def _classify(code: int | None, detail: str) -> str:
     if code is None:
@@ -189,6 +206,7 @@ def check_entry(
         profile=profile,
         attempts=out.attempts,
         duration_ms=out.duration_ms,
+        x402_header_verified=out.x402_header_verified,
     )
 
 
