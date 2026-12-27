@@ -19,8 +19,9 @@ jobs:
           python-version: "3.12"
       - name: Generate classification report
         run: |
-          python3 -m agentapis.triage --catalog dist/catalog.json --out-md triage-report.md --out-json triage-report.json
+          python3 -m agentapis.triage --catalog dist/catalog.json --out-md triage-report.md --out-json triage-report.json --allow-duplicates
       - name: Upload triage artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: agentapis-weekly-triage
@@ -28,6 +29,7 @@ jobs:
             triage-report.md
             triage-report.json
       - name: Update pinned triage issue
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

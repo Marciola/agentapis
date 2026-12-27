@@ -31,6 +31,7 @@ def analyze_catalog(catalog: dict[str, Any], *, thin_threshold: int = 8) -> dict
     mcp_explicit = 0
     x402_enabled = 0
     missing_hc: list[str] = []
+    missing_hc_blocked: list[str] = []
 
     for e in entries:
         if not isinstance(e, dict):
@@ -48,7 +49,10 @@ def analyze_catalog(catalog: dict[str, Any], *, thin_threshold: int = 8) -> dict
             x402_enabled += 1
         hc = e.get("healthcheck_url")
         if not hc:
-            missing_hc.append(eid)
+            if str(acc) == "blocked":
+                missing_hc_blocked.append(eid)
+            else:
+                missing_hc.append(eid)
         dom = _domain(hc or e.get("docs_url"))
         if dom and eid:
             by_domain[dom].append(eid)
@@ -67,6 +71,8 @@ def analyze_catalog(catalog: dict[str, Any], *, thin_threshold: int = 8) -> dict
         "sharedDomains": shared_domains,
         "thinCategories": thin_cats,
         "missingHealthcheckCount": len(missing_hc),
+        "missingHealthcheckBlockedSkipped": len(missing_hc_blocked),
+        "missingHealthcheckTotal": len(missing_hc) + len(missing_hc_blocked),
         "missingHealthcheckSample": sorted(missing_hc)[:10],
     }
 
@@ -78,7 +84,7 @@ def render_markdown(rep: dict[str, Any]) -> str:
         f"- **Total entries**: `{rep['totalEntries']}`",
         f"- **Explicit MCP entries**: `{rep['mcpExplicit']}`",
         f"- **Active x402 entries**: `{rep['x402Enabled']}`",
-        f"- **Missing `healthcheck_url`**: `{rep['missingHealthcheckCount']}`",
+        f"- **Missing `healthcheck_url` (actionable, excl. blocked)**: `{rep['missingHealthcheckCount']}` (blocked skipped: `{rep.get('missingHealthcheckBlockedSkipped', 0)}`)",
         f"- **Duplicate IDs**: `{len(rep['duplicateIds'])}`",
         "",
         "### Category Distribution",
@@ -98,9 +104,9 @@ def render_markdown(rep: dict[str, Any]) -> str:
         lines.extend(f"- `{d}`" for d in rep["duplicateIds"])
 
     if rep["sharedDomains"]:
-        lines.extend(["", "### Heavily Shared Domains (Review for Merge/Dedup)"])
+        lines.extend(["", "### Shared Hosts (Portal/Docs Grouping)"])
         for dom, eids in list(rep["sharedDomains"].items())[:10]:
-            lines.append(f"- `{dom}`: {', '.join(f'`{x}`' for x in eids[:6])}")
+            lines.append(f"- `{dom}` ({len(eids)}): {', '.join(f'`{x}`' for x in eids)}")
 
     lines.extend([
         "",
@@ -114,6 +120,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--catalog", default="dist/catalog.json")
     ap.add_argument("--out-md", default="")
     ap.add_argument("--out-json", default="")
+    ap.add_argument("--allow-duplicates", action="store_true", help="Exit 0 even when duplicate IDs are found (report still flags them).")
     args = ap.parse_args(argv)
 
     data = json.loads(Path(args.catalog).read_text(encoding="utf-8"))
@@ -124,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.out_json:
         Path(args.out_json).write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(md)
-    return 1 if rep["duplicateIds"] else 0
+    return 0 if (args.allow_duplicates or not rep["duplicateIds"]) else 1
 
 
 if __name__ == "__main__":

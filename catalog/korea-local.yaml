@@ -86,3 +86,33 @@ entries:
     healthcheck_url: null
     recommended_vest_policy: vest-web-research-sandbox
     notes: Car routing with duration, tolls, and taxi fare estimate. A separate product from Kakao Local with its own quota. Unauthenticated calls return 401, so a REST key is mandatory.
+  - id: tistory-blog-rss
+    name: Tistory Blog Public RSS Feed
+    category: korea-local
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://notice.tistory.com/
+    healthcheck_url: https://notice.tistory.com/rss
+    recommended_vest_policy: vest-web-research-sandbox
+    evidence_url: https://notice.tistory.com/rss
+    verified_at: "2026-12-28"
+    verification_status: verified
+    notes: Keyless public RSS feed pattern for Tistory notices and blogs, mirroring naver-blog-rss for read-only syndication.
+  - id: kakao-playmcp
+    name: Kakao PlayMCP Gateway
+    category: korea-local
+    agent_access: conditional
+    auth: oauth2
+    pricing: free
+    supports_mcp: true
+    supports_x402: false
+    docs_url: https://playmcp.kakao.com/
+    healthcheck_url: https://playmcp.kakao.com/llms.txt
+    recommended_vest_policy: vest-web-research-sandbox
+    evidence_url: https://playmcp.kakao.com/llms.txt
+    verified_at: "2026-12-28"
+    verification_status: verified
+    notes: Official Kakao Streamable HTTP MCP gateway (KakaoTalk Memo, Talk Calendar, KakaoMap); requires user OAuth2 login. Public /llms.txt probed 200; /mcp returns 401 without auth.

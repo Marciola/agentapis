@@ -110,3 +110,63 @@ entries:
       transport: streamable-http
     notes: >-
       5 pay-per-call regulatory and compliance endpoints at https://global-x402.vimplement.no and Streamable HTTP MCP at https://global-x402.vimplement.no/mcp (initialize, tools/list, and service_info are free), priced $0.01-$0.02 in native Base USDC (eip155:8453) via x402 v2 (exact scheme, PayAI facilitator), no API key: Cloudflare DoH DNS MX/SPF/DMARC email verification (/v1/email/verify), USASpending federal contracts (/v1/us/spending), OpenFDA drug recall enforcement (/v1/fda/enforcement), ClinicalTrials.gov v2 studies (/v1/trials/search), and SEC EDGAR company profiles and filings (/v1/sec/company/{cik}). Failed requests (HTTP >= 400) never settle. MIT source: https://github.com/bergvictor/x402-global-intel-api. Public regulatory data only, not medical, financial, or legal advice.
+  - id: usgs-earthquake-api
+    name: USGS Earthquake Catalog API
+    category: data-and-weather
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://earthquake.usgs.gov/fdsnws/event/1/
+    healthcheck_url: https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=1
+    recommended_vest_policy: vest-web-research-sandbox
+    evidence_url: https://earthquake.usgs.gov/fdsnws/event/1/
+    verified_at: "2026-12-28"
+    verification_status: verified
+    notes: Keyless official U.S. Geological Survey GeoJSON earthquake feed; use limit=1 for lightweight probes.
+  - id: worldbank-open-data
+    name: World Bank Open Data API
+    category: data-and-weather
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
+    healthcheck_url: https://api.worldbank.org/v2/country/KOR?format=json&per_page=1
+    recommended_vest_policy: vest-web-research-sandbox
+    evidence_url: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
+    verified_at: "2026-12-28"
+    verification_status: verified
+    notes: Keyless official World Bank indicators and country metadata API returning JSON time series.
+  - id: open-meteo-air-quality
+    name: Open-Meteo Air Quality API
+    category: data-and-weather
+    agent_access: official_allowed
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://open-meteo.com/en/docs/air-quality-api
+    healthcheck_url: https://air-quality-api.open-meteo.com/v1/air-quality?latitude=37.5665&longitude=126.9780&current=pm10,pm2_5
+    recommended_vest_policy: vest-web-research-sandbox
+    evidence_url: https://open-meteo.com/en/docs/air-quality-api
+    verified_at: "2026-12-28"
+    verification_status: verified
+    notes: Keyless global PM10/PM2.5 and air-quality forecast API; useful keyless fallback alongside AirKorea.
+  - id: met-no-locationforecast
+    name: MET Norway Locationforecast API
+    category: data-and-weather
+    agent_access: conditional
+    auth: none
+    pricing: free
+    supports_mcp: false
+    supports_x402: false
+    docs_url: https://api.met.no/weatherapi/locationforecast/2.0/documentation
+    healthcheck_url: https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=37.57&lon=126.98
+    recommended_vest_policy: vest-web-research-sandbox
+    evidence_url: https://api.met.no/weatherapi/locationforecast/2.0/documentation
+    verified_at: "2026-12-28"
+    verification_status: verified
+    notes: CC BY 4.0 Norwegian Meteorological Institute open forecast; requires attribution and an identifying User-Agent header.

@@ -227,7 +227,7 @@ entries:
     supports_mcp: true
     supports_x402: false
     docs_url: https://github.com/upstash/context7
-    healthcheck_url: null
+    healthcheck_url: https://context7.com/
     recommended_vest_policy: vest-github-code-pr
     notes: Injects current library documentation and code examples through MCP. POST only, so a GET returns 405. Works without a key, an API key is advised above low volume.
   - id: deepwiki-mcp
