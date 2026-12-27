@@ -1,0 +1,40 @@
+name: Weekly catalog triage & classification report
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # Mondays 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate classification report
+        run: |
+          python3 -m agentapis.triage --catalog dist/catalog.json --out-md triage-report.md --out-json triage-report.json
+      - name: Upload triage artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentapis-weekly-triage
+          path: |
+            triage-report.md
+            triage-report.json
+      - name: Update pinned triage issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="[triage] weekly catalog classification & balance report"
+          NUM="$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')"
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --body-file triage-report.md
+          else
+            gh issue create --title "$TITLE" --body-file triage-report.md
+          fi
