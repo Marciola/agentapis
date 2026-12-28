@@ -1,0 +1,19 @@
+{
+  "name": "agentapis",
+  "service_urn": "urn:x-sysruna:adapter:sysruna/agentapis@0.2.2",
+  "version": "0.2.2",
+  "contracts_version": "0.2.2",
+  "status": "public",
+  "layer": "discovery",
+  "repository": "https://github.com/Sysruna/agentapis",
+  "homepage": "https://www.sysruna.com/oss/agentapis",
+  "license": "Apache-2.0",
+  "summary": "Machine-readable registry of 108+ ToS-verified APIs, MCP servers, and x402 v2 endpoints.",
+  "interfaces": [
+    "spec",
+    "registry"
+  ],
+  "authModes": [
+    "none"
+  ]
+}
